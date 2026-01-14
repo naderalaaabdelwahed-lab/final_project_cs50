@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block main %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card bg-primary text-white text-center p-3 mb-4 shadow-sm">
+            <h5>💰 رصيدك المتاح حالياً للادخار</h5>
+            <h2 class="fw-bold">{{ balance | usd }}</h2>
+        </div>
+
+        <div class="card shadow p-4 mb-4 border-0">
+            <h4 class="mb-3">🎯 إضافة هدف مالي جديد</h4>
+            <form action="/goals" method="post" class="row g-2">
+                <div class="col-md-6">
+                    <input type="text" name="name" placeholder="اسم الهدف (مثلاً: موبايل)" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <input type="number" name="target" placeholder="المبلغ المطلوب" class="form-control" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100">إضافة</button>
+                </div>
+            </form>
+        </div>
+
+        <h4 class="mb-3 fw-bold text-secondary">تحليل أهدافك</h4>
+        {% for goal in goals %}
+            {% set percent = (balance / goal.target_amount * 100) | round %}
+            {% if percent > 100 %}{% set percent = 100 %}{% endif %}
+            {% if percent < 0 %}{% set percent = 0 %}{% endif %}
+
+            <div class="card shadow-sm p-3 mb-3 border-0">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="fw-bold">{{ goal.goal_name }}</span>
+                    <span class="text-muted">المطلوب: {{ goal.target_amount | usd }}</span>
+                </div>
+
+                <div class="progress" style="height: 25px;">
+                    <div class="progress-bar {% if percent == 100 %}bg-success{% else %}bg-info{% endif %} progress-bar-striped progress-bar-animated"
+                         role="progressbar" style="width: {{ percent }}%;">
+                        {{ percent }}%
+                    </div>
+                </div>
+
+                <div class="mt-2 small text-center">
+                    {% if balance >= goal.target_amount %}
+                        <span class="text-success fw-bold">🎉 مبروك! معاك فلوس تكفي لتحقيق الهدف!</span>
+                    {% else %}
+                        <span>باقي لك <strong class="text-danger">{{ (goal.target_amount - balance) | usd }}</strong> وتحقق الهدف.</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="text-center p-5 card shadow-sm text-muted">لم تضف أي أهداف بعد.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

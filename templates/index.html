@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="row text-center mb-4 g-3">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 p-3 bg-white">
+            <h6 class="text-muted small">المحفظة 💰</h6>
+            <h4 class="fw-bold">{{ wallet | usd }}</h4>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 p-3 bg-warning text-white">
+            <h6 class="text-white-50 small">محجوز للأهداف 🔒</h6>
+            <h4 class="fw-bold">{{ reserved | usd }}</h4>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 p-3 bg-primary text-white">
+            <h6 class="text-white-50 small">المتاح للصرف ✅</h6>
+            <h4 class="fw-bold">{{ balance | usd }}</h4>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 p-3 bg-info text-white">
+            <h6 class="text-white-50 small">توقعات الصرف 📅</h6>
+            <h4 class="fw-bold">{{ days_left }} يوم</h4>
+            <small class="text-white-50">بناءً على صرفك ({{ daily_avg | usd }}/يوم)</small>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-7 mb-4">
+        <div class="card shadow-sm border-0 p-4 h-100 text-center">
+            <h5 class="mb-4 fw-bold text-secondary">توزيع المصاريف</h5>
+            {% if chart_data %}
+                <canvas id="expenseChart" style="max-height: 300px;"></canvas>
+            {% else %}
+                <div class="text-center py-5 text-muted">لا توجد بيانات حالياً.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-5 mb-4">
+        <div class="card shadow-sm border-0 p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0 text-secondary">آخر العمليات</h5>
+                <a href="/export" class="btn btn-sm btn-outline-success">Excel 📊</a>
+            </div>
+            <table class="table table-hover small">
+                <tbody>
+                    {% for row in history %}
+                    <tr>
+                        <td>{{ row.name }}<br><small class="text-muted">{{ row.date }}</small></td>
+                        <td class="text-end fw-bold {% if row.amount < 0 %}text-danger{% else %}text-success{% endif %}">
+                            {{ row.amount | usd }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="mt-auto d-grid gap-2">
+                <a href="/add" class="btn btn-primary btn-sm">إضافة عملية</a>
+                <a href="/set_budget" class="btn btn-outline-warning btn-sm">ضبط الميزانية</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    {% if chart_data %}
+    const ctx = document.getElementById('expenseChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: [{% for item in chart_data %} '{{ item.name }}', {% endfor %}],
+            datasets: [{
+                data: [{% for item in chart_data %} {{ item.total }}, {% endfor %}],
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF']
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+    {% endif %}
+</script>
+{% endblock %}

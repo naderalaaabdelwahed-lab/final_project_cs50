@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h2 class="mb-0 fw-bold">{{ data.title }}</h2>
+            </div>
+
+            <div class="card-body p-5 bg-white">
+                {% if data.type == 'goal' %}
+                    <div class="text-center mb-5">
+                        <div class="display-6 text-success fw-bold mb-2">{{ data.current | usd }}</div>
+                        <p class="text-muted">هذا هو رصيدك الحالي المتوفر لتحقيق الهدف</p>
+                        <div class="badge bg-light text-dark border p-2">المبلغ المطلوب الكلي: {{ data.target | usd }}</div>
+                    </div>
+
+                    <div class="bg-light p-4 rounded-3 border-start border-5 border-success">
+                        <h5 class="fw-bold"><i class="bi bi-info-circle-fill"></i> تحليل ذكي للدخل</h5>
+                        <p class="mb-0 mt-2">لقد لاحظنا أن أغلب مدخراتك تأتي من فئة: <strong>{{ data.source }}</strong>. استمر في التركيز عليها!</p>
+                    </div>
+
+                {% elif data.type == 'budget' %}
+                    <div class="text-center mb-5">
+                        <div class="display-6 text-danger fw-bold mb-2">{{ data.spent | usd }}</div>
+                        <p class="text-muted">إجمالي ما تم صرفه في هذه الفئة</p>
+                        <div class="badge bg-light text-dark border p-2">ميزانيتك المحددة كانت: {{ data.limit | usd }}</div>
+                    </div>
+
+                    <div class="bg-light p-4 rounded-3 border-start border-5 border-warning">
+                        <h5 class="fw-bold"><i class="bi bi-search"></i> أين ذهبت الأموال؟</h5>
+                        <p class="mb-0 mt-2">أكبر مبلغ تم صرفه في هذه الفئة كان على: <strong>"{{ data.top_item }}"</strong> بمبلغ قدره <strong>{{ data.top_val | usd }}</strong>.</p>
+                    </div>
+                {% else %}
+                    <p class="text-center text-muted">عذراً، لم نتمكن من العثور على تفاصيل لهذا الإشعار.</p>
+                {% endif %}
+
+                <div class="text-center mt-5">
+                    <a href="/" class="btn btn-primary px-5 py-2 rounded-pill shadow">حسناً، فهمت</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

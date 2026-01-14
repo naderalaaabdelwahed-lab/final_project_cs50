@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-success">تسجيل الدخول</h3>
+                    <p class="text-muted small">أهلاً بك مجدداً في مدير المال</p>
+                </div>
+                <form action="/login" method="post">
+                    <div class="mb-3 text-start">
+                        <label class="form-label">اسم المستخدم</label>
+                        <input autocomplete="off" autofocus class="form-control" name="username" placeholder="اسم المستخدم" type="text" required>
+                    </div>
+                    <div class="mb-4 text-start">
+                        <label class="form-label">كلمة المرور</label>
+                        <input class="form-control" name="password" placeholder="كلمة المرور" type="password" required>
+                    </div>
+                    <button class="btn btn-success w-100 py-2" type="submit">دخول</button>
+                </form>
+                <div class="mt-4 text-center">
+                    <p class="small mb-0">مستخدم جديد؟ <a href="/register" class="text-decoration-none">أنشئ حسابك الآن</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block main %}
+<div class="card p-4">
+    <h3>سجل العمليات الكامل</h3>
+    <table class="table table-striped">
+        <thead><tr><th>التاريخ</th><th>الفئة</th><th>الوصف</th><th>المبلغ</th></tr></thead>
+        <tbody>
+            {% for row in history %}
+            <tr><td>{{row.date}}</td><td>{{row.name}}</td><td>{{row.description}}</td><td>{{row.amount|usd}}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
